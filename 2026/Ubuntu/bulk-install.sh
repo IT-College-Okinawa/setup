@@ -38,7 +38,7 @@ sudo apt install -y \
 
 mkdir -p ~/.config/autostart
 sudo tee ~/.config/autostart/fcitx5.desktop <<EOF
-[DESKTOP Entry]
+[Desktop Entry]
 Type=Application
 Exec=/usr/bin/fcitx5 -r -d
 NAME[ja_JP]=fcitx5
