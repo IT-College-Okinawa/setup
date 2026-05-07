@@ -37,7 +37,7 @@ sudo apt install -y \
     gnome-shell-extension-manager
 
 mkdir -p ~/.config/autostart
-sudo tee ~/.config/autostart/fcitx5.desktop <<EOF
+tee ~/.config/autostart/fcitx5.desktop <<EOF
 [Desktop Entry]
 Type=Application
 Exec=/usr/bin/fcitx5 -r -d
