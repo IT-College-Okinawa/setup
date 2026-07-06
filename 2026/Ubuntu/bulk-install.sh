@@ -41,8 +41,8 @@ tee ~/.config/autostart/fcitx5.desktop <<EOF
 [Desktop Entry]
 Type=Application
 Exec=/usr/bin/fcitx5 -r -d
-NAME[ja_JP]=fcitx5
-NAME=fcitx5
+Name[ja_JP]=fcitx5
+Name=fcitx5
 Terminal=false
 StartupNotify=false
 EOF
@@ -84,7 +84,6 @@ sudo apt install -y \
 sudo systemctl disable --now docker.service docker.socket
 sudo rm /var/run/docker.sock
 dockerd-rootless-setuptool.sh install
-sudo loginctl enable-linger $USER
 
 sudo mkdir -p /etc/systemd/system/user@.service.d
 sudo tee /etc/systemd/system/user@.service.d/delegate.conf <<EOF
