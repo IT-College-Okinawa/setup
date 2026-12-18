@@ -37,15 +37,7 @@ sudo apt install -y \
     gnome-shell-extension-manager
 
 mkdir -p ~/.config/autostart
-tee ~/.config/autostart/fcitx5.desktop <<EOF
-[Desktop Entry]
-Type=Application
-Exec=/usr/bin/fcitx5 -r -d
-Name[ja_JP]=fcitx5
-Name=fcitx5
-Terminal=false
-StartupNotify=false
-EOF
+cp /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart/fcitx5.desktop
 
 # Docker 関連
 sudo apt remove -y $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
