@@ -105,9 +105,16 @@ sudo apt install -y \
 sudo apt autoremove --purge -y
 
 # Vagrant インストール
-curl --output-dir=/tmp -fsSL -O https://releases.hashicorp.com/vagrant/2.4.9/vagrant_2.4.9_linux_amd64.zip
-unzip /tmp/vagrant_2.4.9_linux_amd64.zip -d /tmp
-sudo install -m 0755 -o root -g root -t /usr/local/bin /tmp/vagrant
+wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+sudo tee /etc/apt/sources.list.d/hashicorp.sources <<EOF
+Types: deb
+URIs: https://apt.releases.hashicorp.com/
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: main
+Architectures: $(dpkg --print-architecture)
+Signed-By: /usr/share/keyrings/hashicorp-archive-keyring.gpg
+EOF
+sudo apt update && sudo apt install vagrant
 
 # vagrant-libvirt プラグインのインストール
 sudo apt install -y \
